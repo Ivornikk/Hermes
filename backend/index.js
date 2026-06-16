@@ -1,17 +1,15 @@
-require('dotenv').config()
-const express = require('express')
+import { config } from 'dotenv'
+config()
+import express from 'express'
+import router from './routers/baseRouter.js'
 
-const cors = require('cors')
+import cors from 'cors'
 
 const PORT = process.env.PORT || 5000
 
-const test = async (req, res) => {
-    return res.json('Test')
-}
-
 const app = express()
 app.use(cors())
-app.use('/', test)
+app.use('/api', router)
 
 const start = async () => {
     app.listen(PORT, () => console.log(`Server started on port ${PORT}`))
